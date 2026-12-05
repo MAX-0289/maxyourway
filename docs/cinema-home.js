@@ -70,7 +70,7 @@
   let heroIndex = 0;
   let heroTimer = null;
 
-  function setHeroSlide(nextIndex) {
+  function displayHeroSlide(nextIndex) {
     heroIndex = (nextIndex + heroSlides.length) % heroSlides.length;
     heroSlides.forEach((slide, i) => slide.classList.toggle('is-active', i === heroIndex));
     heroDots.forEach((dot, i) => {
@@ -82,16 +82,60 @@
     }
   }
 
+  // Keep the current frame until Safari has decoded the entire next image.
+  let slideRequest = 0;
+  const heroImages = heroSlides.map(slide => slide.querySelector('img'));
+  heroImages.forEach(img => {
+    let retried = false;
+    const retry = () => {
+      if (retried) return;
+      retried = true;
+      const source = img.parentElement.querySelector('source');
+      if (source && matchMedia(source.media).matches) source.srcset += '?retry=1';
+      else img.src += '?retry=1';
+    };
+    img.addEventListener('error', retry);
+    if (img.complete && !img.naturalWidth) retry();
+  });
+
   function startHeroAutoplay() {
+    clearTimeout(heroTimer);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || heroSlides.length < 2) return;
-    clearInterval(heroTimer);
-    heroTimer = setInterval(() => setHeroSlide(heroIndex + 1), 6000);
+    heroTimer = setTimeout(() => {
+      for (let i = 1; i < heroSlides.length; i++) {
+        const next = (heroIndex + i) % heroSlides.length;
+        if (heroImages[next].complete && heroImages[next].naturalWidth) {
+          setHeroSlide(next);
+          return;
+        }
+      }
+      startHeroAutoplay();
+    }, 6000);
+  }
+
+  async function setHeroSlide(index) {
+    const request = ++slideRequest;
+    const next = (index + heroSlides.length) % heroSlides.length;
+    const img = heroImages[next];
+    clearTimeout(heroTimer);
+    let timeout;
+    try {
+      const ready = await Promise.race([
+        img.decode().then(() => true, () => false),
+        new Promise(resolve => { timeout = setTimeout(() => resolve(false), 15000); })
+      ]);
+      if (request === slideRequest && ready && img.complete && img.naturalWidth) {
+        displayHeroSlide(next);
+      }
+    } finally {
+      clearTimeout(timeout);
+      if (request === slideRequest) startHeroAutoplay();
+    }
   }
 
   heroDots.forEach((dot, idx) => {
     dot.addEventListener('click', () => {
       setHeroSlide(idx);
-      startHeroAutoplay();
     });
   });
 
@@ -110,12 +154,11 @@
       const dx = e.clientX - heroStartX;
       if (Math.abs(dx) > 42) {
         setHeroSlide(heroIndex + (dx < 0 ? 1 : -1));
-        startHeroAutoplay();
       }
     });
   }
 
-  setHeroSlide(0);
+  displayHeroSlide(0);
   startHeroAutoplay();
 
   /* ========================================================================
@@ -738,7 +781,7 @@
   updateScrollGauge();
 
   window.addEventListener('maxyourway:langchange', () => {
-    setHeroSlide(heroIndex);
+    displayHeroSlide(heroIndex);
     setActiveService(activeService);
     updateProjectCopy();
     renderFlipbook();

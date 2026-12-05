@@ -1519,19 +1519,12 @@ section[id] { scroll-margin-top: 84px; }
   padding: 26px;
 }
 .client-grid img {
-  width: auto;
-  max-width: 100%;
-  max-height: 62px;
-  height: auto;
-  object-fit: contain;
-  transition: transform .3s var(--curve);
-}
-.client-grid li:not(.dark-mark) img {
-  mix-blend-mode: multiply;
-}
-#home-client-w-macau img {
-  max-width: 92%;
-  filter: contrast(1.2) brightness(0.75);
+  display:block;
+  width:100%;
+  min-width:0;
+  height:62px;
+  object-fit:contain;
+  transition:transform .3s var(--curve);
 }
 .client-grid a { position: relative; transition: background .2s; }
 .client-grid a:hover { background: #fafaf7; }
@@ -2216,3 +2209,6 @@ section[id] { scroll-margin-top: 84px; }
   .hero-footer>span { display:none; }
   .hero-slide-controls { width:100%; justify-content:space-between; gap:8px; }
 }
+
+.hero-slide:first-child img:not(.ready) { opacity:0; }
+#home-client-godox img { width:65%; }
