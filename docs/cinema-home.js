@@ -5,56 +5,6 @@
   const pick = obj => obj?.[getLang()] ?? obj?.zh ?? '';
 
   /* ========================================================================
-     1. Opening Curtain Preloader (runs once per session; skipable & fail-safe)
-     ======================================================================== */
-  const curtain = document.querySelector('#opening-curtain');
-  const curtainCount = document.querySelector('#curtain-count');
-  const curtainFill = document.querySelector('#curtain-progress-fill');
-  const curtainSkip = document.querySelector('#curtain-skip');
-
-  function dismissCurtain() {
-    if (!curtain || curtain.dataset.dismissed === 'true') return;
-    curtain.dataset.dismissed = 'true';
-    try { sessionStorage.setItem('maxyourway-intro-seen', '1'); } catch {}
-    document.body.classList.remove('intro-locked');
-    curtain.classList.add('is-leaving');
-    setTimeout(() => {
-      curtain.classList.add('is-hidden');
-    }, 820);
-  }
-
-  if (curtain) {
-    const skipParam = new URLSearchParams(location.search).get('skipIntro') === '1';
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let seen = false;
-    try { seen = sessionStorage.getItem('maxyourway-intro-seen') === '1'; } catch {}
-
-    if (skipParam || reduced || seen) {
-      curtain.classList.add('is-hidden');
-      document.body.classList.remove('intro-locked');
-    } else {
-      curtainSkip?.addEventListener('click', dismissCurtain);
-      const start = performance.now();
-      const duration = 820;
-      const tick = now => {
-        if (curtain.dataset.dismissed === 'true') return;
-        const t = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
-        const pct = Math.round(eased * 100);
-        if (curtainCount) curtainCount.textContent = String(pct).padStart(2, '0');
-        if (curtainFill) curtainFill.style.width = `${pct}%`;
-        if (t < 1) {
-          requestAnimationFrame(tick);
-        } else {
-          setTimeout(dismissCurtain, 140);
-        }
-      };
-      requestAnimationFrame(tick);
-      setTimeout(dismissCurtain, 1500);
-    }
-  }
-
-  /* ========================================================================
      2. Hero Slideshow
      ======================================================================== */
   const heroSlidesData = [
@@ -95,8 +45,26 @@
       else img.src += '?retry=1';
     };
     img.addEventListener('error', retry);
-    if (img.complete && !img.naturalWidth) retry();
+    if (img.hasAttribute("src") && img.complete && !img.naturalWidth) retry();
   });
+
+  async function loadSlide(index) {
+    const img = heroImages[index];
+    if (!img.hasAttribute('src')) {
+      const source = img.parentElement.querySelector('source[data-srcset]');
+      if (source) source.srcset = source.dataset.srcset;
+      img.src = img.dataset.src;
+    }
+    let timeout;
+    try {
+      return await Promise.race([
+        img.decode().then(() => true, () => false),
+        new Promise(resolve => { timeout = setTimeout(() => resolve(false), 20000); })
+      ]);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
 
   function startHeroAutoplay() {
     clearTimeout(heroTimer);
@@ -118,19 +86,10 @@
     const next = (index + heroSlides.length) % heroSlides.length;
     const img = heroImages[next];
     clearTimeout(heroTimer);
-    let timeout;
-    try {
-      const ready = await Promise.race([
-        img.decode().then(() => true, () => false),
-        new Promise(resolve => { timeout = setTimeout(() => resolve(false), 15000); })
-      ]);
-      if (request === slideRequest && ready && img.complete && img.naturalWidth) {
-        displayHeroSlide(next);
-      }
-    } finally {
-      clearTimeout(timeout);
-      if (request === slideRequest) startHeroAutoplay();
-    }
+    const ready = await loadSlide(next);
+    if (request !== slideRequest) return;
+    if (ready && img.complete && img.naturalWidth) displayHeroSlide(next);
+    startHeroAutoplay();
   }
 
   heroDots.forEach((dot, idx) => {
@@ -159,7 +118,12 @@
   }
 
   displayHeroSlide(0);
-  startHeroAutoplay();
+  (async () => {
+    await loadSlide(0);
+    if (!slideRequest) startHeroAutoplay();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let i = 1; i < heroSlides.length; i++) await loadSlide(i);
+  })();
 
   /* ========================================================================
      3. Services Full-Bleed Background Switcher
