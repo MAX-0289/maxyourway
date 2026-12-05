@@ -21,12 +21,13 @@
   object-fit: contain;
 }
 .client-mark.small-original img { max-width: 144px; }
+#client-w-macau img { max-width: 92%; filter: contrast(1.2) brightness(0.75); }
 a.client-mark:focus-visible { outline-offset: -4px; }
 a.client-mark:hover img { transform: scale(1.035); }
 @media (max-width: 960px) { .client-marks { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media (max-width: 600px) {
-  .client-marks { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .client-mark { height: clamp(90px,24vw,132px); padding: 12px 6px; }
-  .client-mark img { width: 78%; max-height: 61px; height: 70%; }
+  .client-marks { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .client-mark { height: 82px; padding: 12px 8px; }
+  .client-mark img { width: 82%; max-height: 44px; height: 70%; }
 }
 @media (prefers-reduced-motion: no-preference) { .client-mark img { transition: transform .18s ease; } }

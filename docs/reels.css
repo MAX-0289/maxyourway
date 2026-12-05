@@ -19,8 +19,6 @@
 .reel-series details { margin-top:1.25rem; }
 .reel-series summary { width:fit-content; padding:.55rem 0; cursor:pointer; font-weight:600; }
 .ifbrand-series .reel-card h3 { font-family:"ZY Daisy",var(--brand-sans,system-ui),"PingFang SC",sans-serif; }
-.basiclife-brand { display:inline-flex; align-items:baseline; flex-wrap:wrap; column-gap:.45em; }
-.basiclife-brand .brand-en { font-family:var(--brand-sans,system-ui),sans-serif; font-size:.55em; letter-spacing:.005em; }
 .home-reels { padding:clamp(36px,6vw,72px) 0; background:#1b3229; color:#fcfbf3; }
 .home-reels > .wrap > h2 { margin:0 0 clamp(22px,3vw,40px); font-size:clamp(32px,4.2vw,62px); letter-spacing:-.045em; line-height:1.14; }
 .home-reel-group { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.55fr); align-items:center; gap:clamp(24px,5vw,76px); }
@@ -46,6 +44,3 @@
  font-weight:700;
  font-display:swap;
 }
-.basiclife-wordmark {display:block; width:clamp(226px,45%,415px); max-width:100%; height:auto;}
-#basiclife .basiclife-brand {display:block; margin-bottom:12px;}
-#basiclife .reel-card h3 {font-family:"Basic Life Titles","Noto Serif TC","Songti TC",serif; font-weight:700;}

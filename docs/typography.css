@@ -161,10 +161,12 @@
 :root {
   --studio-display: "Barlow Condensed", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --studio-type: Barlow, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --studio-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
 }
 :root:lang(zh-Hant) {
   --studio-display: "Barlow Condensed", "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", sans-serif;
   --studio-type: Barlow, "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  --studio-serif: "Songti TC", "STSong", "Noto Serif TC", "Source Han Serif TC", Georgia, serif;
 }
 body, :lang(zh-Hant) body {
   font-family: var(--studio-type);

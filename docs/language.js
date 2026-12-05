@@ -19,9 +19,6 @@ try {
     const preference = normalizeLang(localStorage.getItem('maxyourway-language') || sessionStorage.getItem('maxyourway-language'));
     if (preference) {
       language = preference;
-    } else if (typeof navigator !== 'undefined' && navigator.language) {
-      const navLang = normalizeLang(navigator.language);
-      if (navLang) language = navLang;
     }
   }
 } catch {}
@@ -52,6 +49,7 @@ function applyLanguage() {
   });
   const titles = document.documentElement.dataset;
   document.title = localized(titles.titleZh, titles.titleEn, titles.titleZhHant) || 'MaxYourWay';
+  window.dispatchEvent(new CustomEvent('maxyourway:langchange', { detail: { language } }));
 }
 
 languageButtons.forEach(button => button.addEventListener('click', () => {
@@ -67,19 +65,23 @@ if (siteHeader) {
   let shortcutScrollY = window.scrollY;
   const updateHeaderState = () => {
     const y = window.scrollY;
+    const isMobile = window.innerWidth <= 960;
+    const keepThreshold = isMobile ? 100 : 420;
+    const hideThreshold = isMobile ? 140 : 520;
+    const upRevealDelta = isMobile ? 6 : 8;
     siteHeader.classList.toggle('is-scrolled', y > 28);
-    if (y <= 420 || (navigationMenu && navigationMenu.open)) {
+    if (y <= keepThreshold || (navigationMenu && navigationMenu.open)) {
       siteHeader.classList.remove('shortcuts-hidden');
       shortcutScrollY = y;
     } else if (siteHeader.classList.contains('shortcuts-hidden')) {
       shortcutScrollY = Math.max(shortcutScrollY, y);
-      if (shortcutScrollY - y >= 8) {
+      if (shortcutScrollY - y >= upRevealDelta) {
         siteHeader.classList.remove('shortcuts-hidden');
         shortcutScrollY = y;
       }
     } else {
       shortcutScrollY = Math.min(shortcutScrollY, y);
-      if (y > 520 && y - shortcutScrollY >= 8) {
+      if (y > hideThreshold && y - shortcutScrollY >= upRevealDelta) {
         siteHeader.classList.add('shortcuts-hidden');
         shortcutScrollY = y;
       }
