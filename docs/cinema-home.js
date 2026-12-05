@@ -48,17 +48,20 @@
     if (img.hasAttribute("src") && img.complete && !img.naturalWidth) retry();
   });
 
-  async function loadSlide(index) {
+  async function loadSlide(index, foreground = false) {
     const img = heroImages[index];
+    if (foreground) img.fetchPriority = 'high';
     if (!img.hasAttribute('src')) {
       const source = img.parentElement.querySelector('source[data-srcset]');
       if (source) source.srcset = source.dataset.srcset;
       img.src = img.dataset.src;
     }
+    const decoded = img.decode().then(() => true, () => false);
+    if (foreground || index === 0) return decoded;
     let timeout;
     try {
       return await Promise.race([
-        img.decode().then(() => true, () => false),
+        decoded,
         new Promise(resolve => { timeout = setTimeout(() => resolve(false), 20000); })
       ]);
     } finally {
@@ -86,7 +89,7 @@
     const next = (index + heroSlides.length) % heroSlides.length;
     const img = heroImages[next];
     clearTimeout(heroTimer);
-    const ready = await loadSlide(next);
+    const ready = await loadSlide(next, true);
     if (request !== slideRequest) return;
     if (ready && img.complete && img.naturalWidth) displayHeroSlide(next);
     startHeroAutoplay();
