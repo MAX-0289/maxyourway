@@ -354,26 +354,6 @@
     </section>
 
     <!-- Section 4: Warm Gallery Stone Selected Projects + iPhone Mockup -->
-    <script>
-      (() => {
-        const night = document.querySelector('.hero-slide img');
-        const release = () => {
-          night.removeEventListener('error', release);
-          removeEventListener('scroll', release);
-          night.removeEventListener('load', release);
-          document.querySelectorAll('img[data-later]').forEach(img => {
-            img.src = img.dataset.later;
-            delete img.dataset.later;
-          });
-        };
-        if (night.complete || scrollY > 0 || location.hash) release();
-        else {
-          night.addEventListener('load', release, {once:true});
-          night.addEventListener('error', release, {once:true});
-          addEventListener('scroll', release, {once:true, passive:true});
-        }
-      })();
-    </script>
     <section class="selected-work-band" id="work" aria-labelledby="work-heading">
       <div class="selected-work-inner">
         <div class="section-head-light">
@@ -400,10 +380,10 @@
             <div class="case-stage" id="case-stage">
               <div class="case-rotator">
                 <div class="case-face case-front">
-                  <img fetchpriority="low" src="assets/social/air-macau-airport-cover.webp" alt="澳门国际机场停机坪上的澳门航空客机" loading="lazy" decoding="async"/>
+                  <img fetchpriority="low" data-later="assets/social/air-macau-airport-cover.webp" alt="澳门国际机场停机坪上的澳门航空客机" loading="lazy" decoding="async"/><noscript><img fetchpriority="low" src="assets/social/air-macau-airport-cover.webp" alt="澳门国际机场停机坪上的澳门航空客机" loading="lazy" decoding="async"/></noscript>
                 </div>
                 <div class="case-face case-back" inert>
-                  <img fetchpriority="low" src="assets/social/air-macau-cockpit-cover.webp" alt="澳门航空模拟驾驶舱" loading="lazy" decoding="async"/>
+                  <img fetchpriority="low" data-later="assets/social/air-macau-cockpit-cover.webp" alt="澳门航空模拟驾驶舱" loading="lazy" decoding="async"/><noscript><img fetchpriority="low" src="assets/social/air-macau-cockpit-cover.webp" alt="澳门航空模拟驾驶舱" loading="lazy" decoding="async"/></noscript>
                 </div>
               </div>
               <button type="button" class="flip-button" aria-pressed="false" aria-label="翻转封面" data-aria-label-zh="翻转封面" data-aria-label-zh-hant="翻轉封面" data-aria-label-en="Flip cover">
@@ -486,6 +466,27 @@
         </div>
       </div>
     </section>
+    <script>
+      (() => {
+        const night = document.querySelector('.hero-slide img');
+        const release = () => {
+          night.removeEventListener('error', release);
+          removeEventListener('scroll', release);
+          night.removeEventListener('load', release);
+          document.querySelectorAll('img[data-later]').forEach(img => {
+            img.src = img.dataset.later;
+            delete img.dataset.later;
+          });
+        };
+        if (night.complete || scrollY > 0 || location.hash) release();
+        else {
+          night.addEventListener('load', release, {once:true});
+          night.addEventListener('error', release, {once:true});
+          addEventListener('scroll', release, {once:true, passive:true});
+        }
+      })();
+    </script>
+
 
     <!-- Section 5: Dark Bento Photography + Interactive 3D Flipbook -->
     <section class="photography-band" id="photography" aria-labelledby="photography-heading">
@@ -693,7 +694,7 @@
           <li id="home-client-chimelong"><div role="group" aria-label="横琴长隆企鹅酒店 · 横琴湾酒店" data-aria-label-zh="横琴长隆企鹅酒店 · 横琴湾酒店" data-aria-label-zh-hant="橫琴長隆企鵝酒店 · 橫琴灣酒店" data-aria-label-en="Chimelong Hotels"><img fetchpriority="high" data-logo="assets/clients/chimelong.png" src="assets/home-logos/chimelong.png" onload="this.classList.add('logo-ready');this.style.visibility='visible'" onerror="this.onerror=null;this.src=this.dataset.logo" alt="横琴长隆企鹅酒店 · 横琴湾酒店" loading="lazy" decoding="async"/></div></li>
           <li id="home-client-specialized"><a href="films.html#specialized-aethos" aria-label="Specialized 闪电" data-aria-label-zh="Specialized 闪电" data-aria-label-zh-hant="Specialized 閃電" data-aria-label-en="Specialized" data-case-label="查看案例 ↗" data-case-label-zh="查看案例 ↗" data-case-label-zh-hant="查看案例 ↗" data-case-label-en="Case study ↗"><img fetchpriority="high" data-logo="assets/clients/specialized.svg" src="assets/home-logos/specialized.png" onload="this.classList.add('logo-ready');this.style.visibility='visible'" onerror="this.onerror=null;this.src=this.dataset.logo" alt="Specialized 闪电" loading="lazy" decoding="async"/></a></li>
           <li id="home-client-mitco"><a href="mitco.html" aria-label="MITCO · 意乡人" data-aria-label-zh="MITCO · 意乡人" data-aria-label-zh-hant="MITCO · 意鄉人" data-aria-label-en="MITCO" data-case-label="查看案例 ↗" data-case-label-zh="查看案例 ↗" data-case-label-zh-hant="查看案例 ↗" data-case-label-en="Case study ↗"><img fetchpriority="high" data-logo="assets/clients/mitco.png" src="assets/home-logos/mitco.png" onload="this.classList.add('logo-ready');this.style.visibility='visible'" onerror="this.onerror=null;this.src=this.dataset.logo" alt="MITCO · 意乡人" loading="lazy" decoding="async"/></a></li>
-          <li id="home-client-macao-polytechnic"><a href="films.html#mpu-workshop" data-case-label="查看案例 ↗" data-case-label-zh="查看案例 ↗" data-case-label-zh-hant="查看案例 ↗" data-case-label-en="Case study ↗"><img fetchpriority="low" data-alt-en="Macao Polytechnic University" alt="澳门理工大学" data-alt-zh="澳门理工大学" data-alt-zh-hant="澳門理工大學" loading="lazy" data-logo="assets/clients/macao-polytechnic.svg" src="assets/home-logos/macao-polytechnic.png" onload="this.classList.add('logo-ready');this.style.visibility='visible'" onerror="this.onerror=null;this.src=this.dataset.logo"/></a></li>
+          <li id="home-client-macao-polytechnic"><a aria-label="澳门理工大学" data-aria-label-zh="澳门理工大学" data-aria-label-zh-hant="澳門理工大學" data-aria-label-en="Macao Polytechnic University" href="films.html#mpu-workshop" data-case-label="查看案例 ↗" data-case-label-zh="查看案例 ↗" data-case-label-zh-hant="查看案例 ↗" data-case-label-en="Case study ↗"><img fetchpriority="high" data-alt-en="Macao Polytechnic University" alt="澳门理工大学" data-alt-zh="澳门理工大学" data-alt-zh-hant="澳門理工大學" loading="lazy" data-logo="assets/clients/macao-polytechnic.svg" src="assets/home-logos/macao-polytechnic.png" onload="this.classList.add('logo-ready');this.style.visibility='visible'" onerror="this.onerror=null;this.src=this.dataset.logo"/></a></li>
         </ul>
       </div>
     </section>
