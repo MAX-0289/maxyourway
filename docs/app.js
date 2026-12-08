@@ -20,7 +20,11 @@ window.addEventListener('popstate', syncRequestedService);
 function briefText() {
   const data = new FormData(form);
   const intro = localized('MaxYourWay 团队好，以下是项目需求：', 'Hello MaxYourWay, here is the project brief:', 'MaxYourWay 團隊好，以下是項目需求：');
-  return `${intro}\n\n${data.get('name')}\n${data.get('service')}\n\n${data.get('details')}`;
+  const source = window.maxYourWayInquirySource;
+  const discovery = form.elements.discovery?.selectedOptions[0];
+  const notes = source ? source.notes(discovery) : '';
+  const brief = `${intro}\n\n${data.get('name')}\n${data.get('service')}\n\n${data.get('details')}`;
+  return notes ? `${brief}\n\n${notes}` : brief;
 }
 
 form.addEventListener('submit', event => {
