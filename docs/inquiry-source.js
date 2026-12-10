@@ -2,6 +2,7 @@
   const storageKey = 'maxyourway-inquiry-source';
   const paths = new Set([
     '/', '/index.html', '/services.html', '/event-photography.html',
+    '/china-filming.html', '/china-filming-zh.html', '/china-filming-zh-hant.html',
     '/hotel-photography-en.html', '/hotel-photography-zh-hant.html',
     '/hotel-photography.html', '/social-content.html', '/brand-films.html',
   ]);
