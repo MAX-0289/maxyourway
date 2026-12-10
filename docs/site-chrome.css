@@ -153,7 +153,7 @@ body:not(.home-c) [id] {
   flex-shrink: 0;
 }
 
-.site-header .languages button {
+.site-header .languages :is(button, a) {
   border: 0;
   background: none;
   color: var(--ink);
@@ -165,7 +165,9 @@ body:not(.home-c) [id] {
   cursor: pointer;
 }
 
-.site-header .languages button[aria-pressed="true"] {
+.site-header .languages a { display: inline-grid; place-items: center; text-decoration: none; }
+
+.site-header .languages :is(button[aria-pressed="true"], a[aria-current="page"]) {
   border-bottom: 1px solid var(--ink);
   opacity: 1;
 }
@@ -577,7 +579,7 @@ footer.site-footer a.footer-top {
   .site-header .header-tools {
     gap: 6px;
   }
-  .site-header .languages button {
+  .site-header .languages :is(button, a) {
     min-width: 27px;
     padding: 6px 3px;
     font-size: 11px;

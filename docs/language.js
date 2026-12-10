@@ -12,7 +12,20 @@ function normalizeLang(raw) {
 
 try {
   const paramLang = normalizeLang(new URLSearchParams(location.search).get('lang'));
-  if (paramLang) {
+  const pageLang = document.documentElement.dataset.pageLanguage;
+  if (pageLang) {
+    language = pageLang;
+    if (paramLang && paramLang !== pageLang) {
+      const alternate = {zh: 'zh-Hans', zhHant: 'zh-Hant', en: 'en'}[paramLang];
+      const target = new URL(document.querySelector(`link[hreflang="${alternate}"]`).href);
+      target.search = location.search;
+      target.searchParams.delete('lang');
+      target.hash = location.hash;
+      location.replace(target.href);
+    } else {
+      localStorage.setItem('maxyourway-language', language);
+    }
+  } else if (paramLang) {
     language = paramLang;
     try { localStorage.setItem('maxyourway-language', language); } catch {}
   } else {
@@ -29,7 +42,7 @@ function localized(zh, en, zhHant = zh) {
 
 const languageButtons = document.querySelectorAll('[data-lang]');
 function applyLanguage() {
-  document.documentElement.lang = localeTags[language];
+  if (!document.documentElement.dataset.pageLanguage) document.documentElement.lang = localeTags[language];
   document.querySelectorAll('[data-zh][data-en]').forEach(element => {
     element.textContent = localized(element.dataset.zh, element.dataset.en, element.dataset.zhHant).replaceAll('\\n', '\n');
   });
