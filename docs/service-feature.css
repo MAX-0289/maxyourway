@@ -75,6 +75,8 @@
   text-wrap: balance;
 }
 .service-feature-copy p { font-size: 16px; line-height: 1.65; margin: 0; }
+.service-feature-copy .service-feature-sources { margin-top: 12px; }
+.service-feature-sources a { text-decoration: underline; text-underline-offset: .18em; }
 .service-feature-copy .studio-link { margin-top: 15px; }
 .service-feature-case--reels,
 .service-feature-case--film {
