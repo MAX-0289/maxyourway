@@ -132,15 +132,18 @@
      3. Services Full-Bleed Background Switcher
      ======================================================================== */
   const serviceCaptionData = [
-    { zh: '实拍背景 · 澳门跨海大桥日落天际线', zhHant: '實拍背景 · 澳門跨海大橋日落天際線', en: 'Backdrop · Macao Cable-Stayed Bridge Sunset' },
-    { zh: '实拍背景 · 澳门圣地牙哥古堡酒店套房', zhHant: '實拍背景 · 澳門聖地牙哥古堡酒店套房', en: 'Backdrop · Pousada de São Tiago, Macao' },
-    { zh: '实拍背景 · 澳门皇冠假日酒店主厨专题', zhHant: '實拍背景 · 澳門皇冠假日酒店主廚專題', en: 'Backdrop · Crowne Plaza Macau Chef Film' },
+    { zh: '澳门圣地牙哥古堡酒店套房', zhHant: '澳門聖地牙哥古堡酒店套房', en: 'Pousada de São Tiago, Macao' },
+    { zh: '卡尔图葡式面包', zhHant: '卡爾圖葡式麵包', en: 'Clérigos Macau' },
+    { zh: '澳门皇冠假日酒店主厨', zhHant: '澳門皇冠假日酒店主廚', en: 'Crowne Plaza Macau chef' },
+    { zh: 'DiaSorin 亚太区经销商年会', zhHant: 'DiaSorin 亞太區經銷商年會', en: 'DiaSorin APAC distributor meeting' },
+    { zh: '澳门跨海大桥日落', zhHant: '澳門跨海大橋日落', en: 'Sunset in Macao' },
+    { zh: 'IFBRAND 工厂探访', zhHant: 'IFBRAND 工廠探訪', en: 'IFBRAND factory visit' },
   ];
   const serviceRows = [...document.querySelectorAll('.service-item')];
   const serviceTabs = [...document.querySelectorAll('[data-service-tab]')];
   const serviceBackdrops = [...document.querySelectorAll('.services-backdrop')];
   const serviceCaptionEl = document.querySelector('#services-backdrop-caption');
-  let activeService = 1;
+  let activeService = 0;
 
   function setActiveService(index) {
     activeService = index;
@@ -169,7 +172,7 @@
   serviceTabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => setActiveService(idx));
   });
-  setActiveService(1);
+  setActiveService(0);
 
   /* ========================================================================
      4. 3D Curved Cover-Flow Showcase (Nonlinear Inertia & Magnetic Snap)

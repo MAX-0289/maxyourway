@@ -9,7 +9,7 @@
   <link rel="preload" as="image" fetchpriority="high" media="(max-width: 650px) and (orientation: portrait)" href="assets/hero/harbour-mobile.webp"/>
   <link rel="preload" as="image" fetchpriority="high" media="not all and (max-width: 650px) and (orientation: portrait)" href="assets/hero/inner-harbour.webp"/>
   <link rel="stylesheet" href="typography.css?v=cinema-1205"/>
-  <link rel="stylesheet" href="cinema-home.css?v=night-1205"/>
+  <link rel="stylesheet" href="cinema-home.css?v=services-1217"/>
   <style>
     .client-grid li :is(a,div):has(> img[data-logo]:not(.logo-ready))::before {
       content:attr(aria-label); position:absolute; left:8px; right:8px;
@@ -128,9 +128,12 @@
     <!-- Section 2: Full-Bleed Dark Services Hover-Background Canvas (ABOVE Work) -->
     <section class="services-stage" id="services" aria-labelledby="services-heading">
       <div class="services-backdrops" aria-hidden="true">
-        <div class="services-backdrop" data-service-index="0"><img fetchpriority="low" loading="lazy" data-later="assets/macao-tourism/sunset-source-3.webp" alt="澳门跨海大桥日落与城市天际线"/><noscript><img fetchpriority="low" loading="lazy" src="assets/macao-tourism/sunset-source-3.webp" alt="澳门跨海大桥日落与城市天际线"/></noscript></div>
-        <div class="services-backdrop is-active" data-service-index="1"><img fetchpriority="low" loading="lazy" data-later="assets/spaces/pousada-suite-bedroom.webp" alt="澳门圣地牙哥古堡酒店客房"/><noscript><img fetchpriority="low" loading="lazy" src="assets/spaces/pousada-suite-bedroom.webp" alt="澳门圣地牙哥古堡酒店客房"/></noscript></div>
-        <div class="services-backdrop" data-service-index="2"><img fetchpriority="low" loading="lazy" data-later="assets/library/crowne-chef.webp" alt="澳门皇冠假日酒店行政总厨肖像"/><noscript><img fetchpriority="low" loading="lazy" src="assets/library/crowne-chef.webp" alt="澳门皇冠假日酒店行政总厨肖像"/></noscript></div>
+        <div class="services-backdrop is-active" data-service-index="0"><img fetchpriority="low" loading="lazy" data-later="assets/spaces/pousada-suite-bedroom.webp" alt=""/><noscript><img loading="lazy" src="assets/spaces/pousada-suite-bedroom.webp" alt=""/></noscript></div>
+        <div class="services-backdrop" data-service-index="1"><img fetchpriority="low" loading="lazy" data-later="assets/library/clerigos-sandwich.webp" alt=""/><noscript><img loading="lazy" src="assets/library/clerigos-sandwich.webp" alt=""/></noscript></div>
+        <div class="services-backdrop" data-service-index="2"><img fetchpriority="low" loading="lazy" data-later="assets/library/crowne-chef.webp" alt=""/><noscript><img loading="lazy" src="assets/library/crowne-chef.webp" alt=""/></noscript></div>
+        <div class="services-backdrop" data-service-index="3"><img fetchpriority="low" loading="lazy" data-later="assets/events/live-diasorin-2.webp" alt=""/><noscript><img loading="lazy" src="assets/events/live-diasorin-2.webp" alt=""/></noscript></div>
+        <div class="services-backdrop" data-service-index="4"><img fetchpriority="low" loading="lazy" data-later="assets/macao-tourism/sunset-source-3.webp" alt=""/><noscript><img loading="lazy" src="assets/macao-tourism/sunset-source-3.webp" alt=""/></noscript></div>
+        <div class="services-backdrop" data-service-index="5"><img fetchpriority="low" loading="lazy" data-later="assets/social/ifbrand-landscape-front.webp" alt=""/><noscript><img loading="lazy" src="assets/social/ifbrand-landscape-front.webp" alt=""/></noscript></div>
       </div>
       <div class="services-scrim" aria-hidden="true"></div>
 
@@ -142,72 +145,72 @@
             <h2 id="services-heading" data-zh="服务内容" data-zh-hant="服務內容" data-en="Services">服务内容</h2>
           </div>
           <div class="section-head-side">
-            <p data-zh="从单次商业空间实拍，到持续全年的多语种影像与社媒内容合作。" data-zh-hant="由單次商業空間實拍，到持續全年的多語種影像與社媒內容合作。" data-en="From single commissioned shoots to year-round multilingual visual &amp; social partnerships.">从单次商业空间实拍，到持续全年的多语种影像与社媒内容合作。</p>
+            <p data-zh="承接单次商业拍摄，也可按月为品牌策划、制作和发布社交媒体内容。" data-zh-hant="承接單次商業拍攝，亦可按月為品牌策劃、製作及發佈社交媒體內容。" data-en="We photograph and film hotels, restaurants, brands and organisations. Book a single shoot or work with us each month on social media content.">承接单次商业拍摄，也可按月为品牌策划、制作和发布社交媒体内容。</p>
             <a href="services.html" class="pill-btn pill-btn-ivory"><span data-zh="探索全部服务 ↗" data-zh-hant="探索全部服務 ↗" data-en="Explore all services ↗">探索全部服务 ↗</span></a>
           </div>
         </div>
 
-        <div class="service-mobile-tabs" role="tablist" aria-label="服务切换" data-aria-label-zh="服务切换" data-aria-label-zh-hant="服務切換" data-aria-label-en="Service switcher">
-          <button type="button" data-service-tab="0" aria-pressed="false"><span data-zh="01 社媒" data-zh-hant="01 社媒" data-en="01 Social">01 社媒</span></button>
-          <button type="button" class="is-active" data-service-tab="1" aria-pressed="true"><span data-zh="02 摄影" data-zh-hant="02 攝影" data-en="02 Photo">02 摄影</span></button>
-          <button type="button" data-service-tab="2" aria-pressed="false"><span data-zh="03 影片" data-zh-hant="03 影片" data-en="03 Films">03 影片</span></button>
+        <div class="service-mobile-tabs" role="group" aria-label="服务切换" data-aria-label-zh="服务切换" data-aria-label-zh-hant="服務切換" data-aria-label-en="Select a service">
+          <button type="button" class="is-active" data-service-tab="0" aria-pressed="true"><span data-zh="空间摄影" data-zh-hant="空間攝影" data-en="Interiors">空间摄影</span></button>
+          <button type="button" data-service-tab="1" aria-pressed="false"><span data-zh="产品与美食" data-zh-hant="產品與美食" data-en="Products">产品与美食</span></button>
+          <button type="button" data-service-tab="2" aria-pressed="false"><span data-zh="宣传片" data-zh-hant="宣傳片" data-en="Films">宣传片</span></button>
+          <button type="button" data-service-tab="3" aria-pressed="false"><span data-zh="活动拍摄" data-zh-hant="活動拍攝" data-en="Events">活动拍摄</span></button>
+          <button type="button" data-service-tab="4" aria-pressed="false"><span data-zh="社交媒体" data-zh-hant="社交媒體" data-en="Social">社交媒体</span></button>
+          <button type="button" data-service-tab="5" aria-pressed="false"><span data-zh="展会跟拍" data-zh-hant="展會跟拍" data-en="Factories">展会跟拍</span></button>
         </div>
-
         <div class="service-list">
-          <article class="service-item" data-service-row="0" tabindex="0">
+          <article class="service-item is-active" data-service-row="0" tabindex="0">
             <span class="service-num">01</span>
-            <div class="service-title-wrap">
-              <h3 data-zh="社媒内容" data-zh-hant="社媒內容" data-en="Social content">社媒内容</h3>
-            </div>
-            <div class="service-desc-wrap">
-              <p data-zh="从账号内容梳理到月度选题、实拍与发布，让品牌持续有内容可用。" data-zh-hant="由帳號內容梳理到每月選題、實拍及發佈，為品牌持續製作內容。" data-en="From channel reviews and monthly planning to shoots and publishing, we create content for your brand throughout the year.">从账号内容梳理到月度选题、实拍与发布，让品牌持续有内容可用。</p>
-              <ul>
-                <li data-zh="短片、轮播与双语文案" data-zh-hant="短片、輪播及雙語文案" data-en="Short films, carousels &amp; bilingual copy">短片、轮播与双语文案</li>
-                <li data-zh="Instagram、Facebook 与小红书适配" data-zh-hant="Instagram、Facebook 及小紅書版本" data-en="Instagram, Facebook &amp; Xiaohongshu versions">Instagram、Facebook 与小红书适配</li>
-                <li data-zh="发布排期与内容复盘" data-zh-hant="發佈排期及內容檢視" data-en="Publishing schedules &amp; content reviews">发布排期与内容复盘</li>
-              </ul>
-            </div>
+            <div class="service-title-wrap"><h3 data-zh="酒店与空间摄影" data-zh-hant="酒店與空間攝影" data-en="Hotel &amp; interior photography">酒店与空间摄影</h3></div>
+            <div class="service-desc-wrap"><p data-zh="拍摄酒店客房、餐厅、门店和住宅，呈现空间布局与陈设细节。精修照片可用于官网、订房平台和楼盘宣传册。" data-zh-hant="拍攝酒店客房、餐廳、店舖及住宅，呈現空間佈局與陳設細節。精修相片可用於官網、訂房平台及樓盤宣傳冊。" data-en="We photograph hotel rooms, restaurants, shops and homes, from wide views of the layout to details of the furnishings. Use the edited images on websites, booking platforms and in property brochures.">拍摄酒店客房、餐厅、门店和住宅，呈现空间布局与陈设细节。精修照片可用于官网、订房平台和楼盘宣传册。</p></div>
             <div class="service-item-links">
-              <a href="services.html#social-services" class="text-link"><span data-zh="查看服务细项 ↗" data-zh-hant="查看服務細項 ↗" data-en="Service details ↗">查看服务细项 ↗</span></a>
-              <a href="social.html" class="text-link"><span data-zh="浏览社媒项目" data-zh-hant="瀏覽社媒項目" data-en="Social media projects">浏览社媒项目</span></a>
+              <a href="services.html#spaces" class="text-link"><span data-zh="查看服务细项 ↗︎" data-zh-hant="查看服務細項 ↗︎" data-en="Service details ↗︎">查看服务细项 ↗︎</span></a>
+              <a href="hotel-photography.html" class="text-link"><span data-zh="查看酒店案例" data-zh-hant="查看酒店案例" data-en="Hotel projects">查看酒店案例</span></a>
             </div>
           </article>
-
-          <article class="service-item is-active" data-service-row="1" tabindex="0">
+          <article class="service-item" data-service-row="1" tabindex="0">
             <span class="service-num">02</span>
-            <div class="service-title-wrap">
-              <h3 data-zh="商业摄影" data-zh-hant="商業攝影" data-en="Photography">商业摄影</h3>
-            </div>
-            <div class="service-desc-wrap">
-              <p data-zh="为官网、电商、预订平台和社交媒体拍摄空间、商品、餐饮与人物。" data-zh-hant="為官網、網店、預訂平台及社交媒體拍攝空間、商品、餐飲及人物。" data-en="Photography of interiors, products, food and people for websites, online stores, booking platforms and social channels.">为官网、电商、预订平台和社交媒体拍摄空间、商品、餐饮与人物。</p>
-              <ul>
-                <li data-zh="客房、室内与环境摄影" data-zh-hant="客房、室內及環境攝影" data-en="Guest rooms, interiors &amp; surroundings">客房、室内与环境摄影</li>
-                <li data-zh="商品主图、使用场景与细节" data-zh-hant="商品主圖、使用場景及細節" data-en="Product images, use scenarios &amp; details">商品主图、使用场景与细节</li>
-                <li data-zh="活动纪实、形象照与相片直播" data-zh-hant="活動紀錄、形象照及相片直播" data-en="Events, portraits &amp; live photo galleries">活动纪实、形象照与相片直播</li>
-              </ul>
-            </div>
+            <div class="service-title-wrap"><h3 data-zh="产品与美食摄影" data-zh-hant="產品與美食攝影" data-en="Product &amp; food photography">产品与美食摄影</h3></div>
+            <div class="service-desc-wrap"><p data-zh="拍摄产品白底图、场景图，以及餐厅的招牌菜和酒水。根据网店详情页、菜单和海报的版式，提供不同构图的照片。" data-zh-hant="拍攝產品白底相、情境相，以及餐廳的招牌菜和酒水。按網店商品頁、餐牌及海報的版面，提供不同構圖的相片。" data-en="We shoot products on white or in use, alongside signature dishes and drinks. We frame each shot to fit your online store, menu or poster.">拍摄产品白底图、场景图，以及餐厅的招牌菜和酒水。根据网店详情页、菜单和海报的版式，提供不同构图的照片。</p></div>
             <div class="service-item-links">
-              <a href="services.html#photo-services" class="text-link"><span data-zh="查看服务细项 ↗" data-zh-hant="查看服務細項 ↗" data-en="Service details ↗">查看服务细项 ↗</span></a>
-              <a href="photography.html" class="text-link"><span data-zh="浏览摄影作品" data-zh-hant="瀏覽攝影作品" data-en="Photography work">浏览摄影作品</span></a>
+              <a href="services.html#product-images" class="text-link"><span data-zh="查看服务细项 ↗︎" data-zh-hant="查看服務細項 ↗︎" data-en="Service details ↗︎">查看服务细项 ↗︎</span></a>
+              <a href="photography.html#products" class="text-link"><span data-zh="查看产品与美食作品" data-zh-hant="查看產品與美食作品" data-en="Product &amp; food gallery">查看产品与美食作品</span></a>
             </div>
           </article>
-
           <article class="service-item" data-service-row="2" tabindex="0">
             <span class="service-num">03</span>
-            <div class="service-title-wrap">
-              <h3 data-zh="品牌影片" data-zh-hant="品牌影片" data-en="Brand films">品牌影片</h3>
-            </div>
-            <div class="service-desc-wrap">
-              <p data-zh="通过人物、商品与真实场景，讲清品牌故事、功能特点和使用方式。" data-zh-hant="透過人物、商品及真實場景，呈現品牌故事、功能特點及使用方式。" data-en="Brand stories, product features and demonstrations, told through people and real locations.">通过人物、商品与真实场景，讲清品牌故事、功能特点和使用方式。</p>
-              <ul>
-                <li data-zh="企业、酒店与人物专题" data-zh-hant="企業、酒店及人物專題" data-en="Corporate, hospitality &amp; profile films">企业、酒店与人物专题</li>
-                <li data-zh="商品演示、装配与使用影片" data-zh-hant="商品示範、裝配及使用影片" data-en="Product, assembly &amp; how-to films">商品演示、装配与使用影片</li>
-                <li data-zh="现有素材再创作与横竖版剪辑" data-zh-hant="現有素材再創作及橫直版剪接" data-en="Existing-footage edits &amp; format adaptation">现有素材再创作与横竖版剪辑</li>
-              </ul>
-            </div>
+            <div class="service-title-wrap"><h3 data-zh="企业与品牌宣传片" data-zh-hant="企業與品牌宣傳片" data-en="Corporate &amp; brand films">企业与品牌宣传片</h3></div>
+            <div class="service-desc-wrap"><p data-zh="拍摄企业形象片、品牌故事短片、人物专访和产品演示视频。提供脚本策划、拍摄和后期制作，可交付横版和竖版影片。" data-zh-hant="拍攝企業形象片、品牌故事短片、人物專訪及產品示範影片。由撰寫腳本、拍攝到後期製作，可交付橫版及直版影片。" data-en="We produce company profiles, brand stories, interviews and product demos. We handle scripting, filming and editing for landscape and vertical formats.">拍摄企业形象片、品牌故事短片、人物专访和产品演示视频。提供脚本策划、拍摄和后期制作，可交付横版和竖版影片。</p></div>
             <div class="service-item-links">
-              <a href="services.html#film-services" class="text-link"><span data-zh="查看服务细项 ↗" data-zh-hant="查看服務細項 ↗" data-en="Service details ↗">查看服务细项 ↗</span></a>
-              <a href="films.html" class="text-link"><span data-zh="浏览影片作品" data-zh-hant="瀏覽影片作品" data-en="Films">浏览影片作品</span></a>
+              <a href="services.html#brand-films" class="text-link"><span data-zh="查看服务细项 ↗︎" data-zh-hant="查看服務細項 ↗︎" data-en="Service details ↗︎">查看服务细项 ↗︎</span></a>
+              <a href="brand-films.html" class="text-link"><span data-zh="观看宣传片" data-zh-hant="觀看宣傳片" data-en="Watch films">观看宣传片</span></a>
+            </div>
+          </article>
+          <article class="service-item" data-service-row="3" tabindex="0">
+            <span class="service-num">04</span>
+            <div class="service-title-wrap"><h3 data-zh="活动拍摄与图片直播" data-zh-hant="活動拍攝與相片直播" data-en="Event coverage &amp; live photo galleries">活动拍摄与图片直播</h3></div>
+            <div class="service-desc-wrap"><p data-zh="为会议、展览、开业和晚宴拍摄照片与回顾短片。可安排现场快剪和图片直播，让来宾在活动期间扫码看照片。" data-zh-hant="為會議、展覽、開幕及晚宴拍攝相片與回顧短片。可安排即場剪片及相片直播，來賓在活動期間即可掃碼查看相片。" data-en="We photograph conferences, exhibitions, openings and dinners and film the highlights. On-site edits and live photo galleries let guests scan a QR code to see photos during the event.">为会议、展览、开业和晚宴拍摄照片与回顾短片。可安排现场快剪和图片直播，让来宾在活动期间扫码看照片。</p></div>
+            <div class="service-item-links">
+              <a href="services.html#events" class="text-link"><span data-zh="查看服务细项 ↗︎" data-zh-hant="查看服務細項 ↗︎" data-en="Service details ↗︎">查看服务细项 ↗︎</span></a>
+              <a href="event-photography.html" class="text-link"><span data-zh="查看活动案例" data-zh-hant="查看活動案例" data-en="Event projects">查看活动案例</span></a>
+            </div>
+          </article>
+          <article class="service-item" data-service-row="4" tabindex="0">
+            <span class="service-num">05</span>
+            <div class="service-title-wrap"><h3 data-zh="社交媒体内容制作" data-zh-hant="社交媒體內容製作" data-en="Social media production">社交媒体内容制作</h3></div>
+            <div class="service-desc-wrap"><p data-zh="按月策划选题，制作短视频、图文和中英文文案。协助在小红书、Instagram 和 Facebook 发布，跟踪内容表现。" data-zh-hant="按月策劃選題，製作短片、圖文及中英文文案。協助在小紅書、Instagram 和 Facebook 發佈，跟進內容表現。" data-en="We plan monthly topics, shoot short videos and create photo posts with Chinese and English copy. We help publish and track results on Xiaohongshu, Instagram and Facebook.">按月策划选题，制作短视频、图文和中英文文案。协助在小红书、Instagram 和 Facebook 发布，跟踪内容表现。</p></div>
+            <div class="service-item-links">
+              <a href="services.html#monthly" class="text-link"><span data-zh="查看服务细项 ↗︎" data-zh-hant="查看服務細項 ↗︎" data-en="Service details ↗︎">查看服务细项 ↗︎</span></a>
+              <a href="social-content.html" class="text-link"><span data-zh="查看社媒案例" data-zh-hant="查看社媒案例" data-en="Social projects">查看社媒案例</span></a>
+            </div>
+          </article>
+          <article class="service-item" data-service-row="5" tabindex="0">
+            <span class="service-num">06</span>
+            <div class="service-title-wrap"><h3 data-zh="展会与工厂跟拍" data-zh-hant="展會與工廠跟拍" data-en="Trade show &amp; factory filming">展会与工厂跟拍</h3></div>
+            <div class="service-desc-wrap"><p data-zh="为海外买家和创作者拍摄展会选品、工厂探访短片。提供英语沟通支持，协助安排内地、香港和澳门的拍摄行程。" data-zh-hant="為海外買家及創作者拍攝展會選品、工廠探訪短片。可全程以英語溝通，協助安排內地、香港及澳門的拍攝行程。" data-en="We film visiting buyers and creators as they source products at trade shows and tour factories. We can plan your shoot in mainland China, Hong Kong and Macao and work with you in English.">为海外买家和创作者拍摄展会选品、工厂探访短片。提供英语沟通支持，协助安排内地、香港和澳门的拍摄行程。</p></div>
+            <div class="service-item-links">
+              <a href="services.html#trade-shows" class="text-link"><span data-zh="查看服务细项 ↗︎" data-zh-hant="查看服務細項 ↗︎" data-en="Service details ↗︎">查看服务细项 ↗︎</span></a>
+              <a href="china-filming-zh.html" class="text-link"><span data-zh="查看跟拍案例" data-zh-hant="查看跟拍案例" data-en="Filming projects">查看跟拍案例</span></a>
             </div>
           </article>
         </div>
@@ -215,7 +218,7 @@
 
       <div class="services-foot">
         <span data-zh="移动鼠标至上方服务项，实时切换实拍画幅" data-zh-hant="移動鼠標至上方服務項，實時切換實拍畫幅" data-en="Hover or select a discipline above to preview live photography">移动鼠标至上方服务项，实时切换实拍画幅</span>
-        <div class="backdrop-badge"><span class="backdrop-dot" aria-hidden="true"></span><span id="services-backdrop-caption">实拍背景 · 澳门圣地牙哥古堡酒店套房</span></div>
+        <div class="backdrop-badge"><span class="backdrop-dot" aria-hidden="true"></span><span id="services-backdrop-caption">澳门圣地牙哥古堡酒店套房</span></div>
       </div>
     </section>
 
@@ -330,28 +333,32 @@
       <div class="marquee-strip" aria-hidden="true">
         <div class="marquee-track">
           <div class="marquee-group">
-            <span>COMMERCIAL PHOTOGRAPHY</span><span class="marquee-sep"></span>
-            <span>商业空间摄影</span><span class="marquee-sep"></span>
-            <span>BRAND FILMS</span><span class="marquee-sep"></span>
-            <span>品牌影片制作</span><span class="marquee-sep"></span>
-            <span>HOSPITALITY &amp; ARCHITECTURE</span><span class="marquee-sep"></span>
-            <span>奢华酒店影像</span><span class="marquee-sep"></span>
-            <span>SOCIAL CONTENT</span><span class="marquee-sep"></span>
-            <span>双语社媒企划</span><span class="marquee-sep"></span>
-            <span>LIVE EVENT GALLERIES</span><span class="marquee-sep"></span>
-            <span>即时图片直播</span><span class="marquee-sep"></span>
+            <span>HOTEL &amp; INTERIOR PHOTOGRAPHY</span><span class="marquee-sep"></span>
+            <span>酒店与空间摄影</span><span class="marquee-sep"></span>
+            <span>PRODUCT &amp; FOOD PHOTOGRAPHY</span><span class="marquee-sep"></span>
+            <span>产品与美食摄影</span><span class="marquee-sep"></span>
+            <span>CORPORATE &amp; BRAND FILMS</span><span class="marquee-sep"></span>
+            <span>企业与品牌宣传片</span><span class="marquee-sep"></span>
+            <span>EVENT COVERAGE &amp; LIVE PHOTO GALLERIES</span><span class="marquee-sep"></span>
+            <span>活动拍摄与图片直播</span><span class="marquee-sep"></span>
+            <span>SOCIAL MEDIA PRODUCTION</span><span class="marquee-sep"></span>
+            <span>社交媒体内容制作</span><span class="marquee-sep"></span>
+            <span>TRADE SHOW &amp; FACTORY FILMING</span><span class="marquee-sep"></span>
+            <span>展会与工厂跟拍</span><span class="marquee-sep"></span>
           </div>
           <div class="marquee-group">
-            <span>COMMERCIAL PHOTOGRAPHY</span><span class="marquee-sep"></span>
-            <span>商业空间摄影</span><span class="marquee-sep"></span>
-            <span>BRAND FILMS</span><span class="marquee-sep"></span>
-            <span>品牌影片制作</span><span class="marquee-sep"></span>
-            <span>HOSPITALITY &amp; ARCHITECTURE</span><span class="marquee-sep"></span>
-            <span>奢华酒店影像</span><span class="marquee-sep"></span>
-            <span>SOCIAL CONTENT</span><span class="marquee-sep"></span>
-            <span>双语社媒企划</span><span class="marquee-sep"></span>
-            <span>LIVE EVENT GALLERIES</span><span class="marquee-sep"></span>
-            <span>即时图片直播</span><span class="marquee-sep"></span>
+            <span>HOTEL &amp; INTERIOR PHOTOGRAPHY</span><span class="marquee-sep"></span>
+            <span>酒店与空间摄影</span><span class="marquee-sep"></span>
+            <span>PRODUCT &amp; FOOD PHOTOGRAPHY</span><span class="marquee-sep"></span>
+            <span>产品与美食摄影</span><span class="marquee-sep"></span>
+            <span>CORPORATE &amp; BRAND FILMS</span><span class="marquee-sep"></span>
+            <span>企业与品牌宣传片</span><span class="marquee-sep"></span>
+            <span>EVENT COVERAGE &amp; LIVE PHOTO GALLERIES</span><span class="marquee-sep"></span>
+            <span>活动拍摄与图片直播</span><span class="marquee-sep"></span>
+            <span>SOCIAL MEDIA PRODUCTION</span><span class="marquee-sep"></span>
+            <span>社交媒体内容制作</span><span class="marquee-sep"></span>
+            <span>TRADE SHOW &amp; FACTORY FILMING</span><span class="marquee-sep"></span>
+            <span>展会与工厂跟拍</span><span class="marquee-sep"></span>
           </div>
         </div>
       </div>
@@ -740,10 +747,16 @@
               <span data-en="What can we help with?" data-zh="合作方向" data-zh-hant="合作方向">合作方向</span>
               <div class="select-wrap">
                 <select name="service">
-                  <option data-en="Commercial &amp; event photography" data-zh="商业与活动摄影" data-zh-hant="商業與活動攝影">商业与活动摄影</option>
-                  <option data-en="Brand &amp; commercial films" data-zh="品牌与商业影片" data-zh-hant="品牌與商業影片">品牌与商业影片</option>
-                  <option data-en="Social content &amp; series" data-zh="社媒内容与系列企划" data-zh-hant="社媒內容與系列企劃">社媒内容与系列企划</option>
-                  <option data-en="Footage licensing" data-zh="影像素材授权" data-zh-hant="影像素材授權">影像素材授权</option>
+                  <option data-service="spaces" data-zh="酒店与空间摄影" data-zh-hant="酒店與空間攝影" data-en="Hotel &amp; interior photography">酒店与空间摄影</option>
+                  <option data-service="products" data-zh="产品与美食摄影" data-zh-hant="產品與美食攝影" data-en="Product &amp; food photography">产品与美食摄影</option>
+                  <option data-service="films" data-zh="企业与品牌宣传片" data-zh-hant="企業與品牌宣傳片" data-en="Corporate &amp; brand films">企业与品牌宣传片</option>
+                  <option data-service="events" data-zh="活动拍摄与图片直播" data-zh-hant="活動拍攝與相片直播" data-en="Event coverage &amp; live photo galleries">活动拍摄与图片直播</option>
+                  <option data-service="social" data-zh="社交媒体内容制作" data-zh-hant="社交媒體內容製作" data-en="Social media production">社交媒体内容制作</option>
+                  <option data-service="trade-shows" data-zh="展会与工厂跟拍" data-zh-hant="展會與工廠跟拍" data-en="Trade show &amp; factory filming">展会与工厂跟拍</option>
+                  <option data-service="portraits" data-zh="人物与团队肖像" data-zh-hant="人物與團隊肖像" data-en="Portraits &amp; team photos">人物与团队肖像</option>
+                  <option data-service="wedding" data-zh="婚礼及领证跟拍" data-zh-hant="婚禮及婚姻登記跟拍" data-en="Weddings &amp; civil ceremonies">婚礼及领证跟拍</option>
+                  <option data-service="licensing" data-zh="影像素材授权" data-zh-hant="影像素材授權" data-en="Image &amp; footage licensing">影像素材授权</option>
+                  <option data-service="photography" data-zh="其他摄影需求" data-zh-hant="其他攝影需求" data-en="Other photography">其他摄影需求</option>
                 </select>
               </div>
             </label>
@@ -794,9 +807,9 @@
   </div>
 
   <script id="home-project-data" type="application/json">[{"ordinal": 0, "category": "social", "title": {"zh": "澳门航空", "zhHant": "澳門航空", "en": "Air Macau"}, "label": {"zh": "100 条目的地短片", "zhHant": "100 條目的地短片", "en": "100 destination shorts"}, "description": {"zh": "为澳门航空制作 100 条目的地及航线短片，涵盖首航活动、登机牌礼遇与在澳体验。", "zhHant": "為澳門航空製作 100 條目的地及航線短片，涵蓋首航活動、登機牌禮遇與在澳體驗。", "en": "100 destination and route shorts for Air Macau, covering inaugural flights, boarding-pass offers and experiences in Macao."}, "href": "air-macau.html", "front": [{"src": "assets/social/air-macau-airport-cover.webp", "alt": "澳门国际机场停机坪上的澳门航空客机"}], "back": [{"src": "assets/social/air-macau-cockpit-cover.webp", "alt": "澳门航空模拟驾驶舱"}]}, {"ordinal": 1, "category": "social", "title": {"zh": "澳门旅游局", "zhHant": "澳門旅遊局", "en": "Macao Tourism"}, "label": {"zh": "20 条官方小红书发布", "zhHant": "20 條官方小紅書發佈", "en": "20 official Xiaohongshu posts"}, "description": {"zh": "收录澳门特区旅游局官方小红书发布的 20 期街区、会展赛事与光影节庆专题，附原帖链接及对应拍摄画面。", "zhHant": "收錄澳門特區旅遊局官方小紅書發佈的 20 期街區、會展賽事與光影節慶專題，附原帖連結及對應拍攝畫面。", "en": "20 official Xiaohongshu posts published by the Macao Government Tourism Office across neighbourhoods, live events and festivals, paired with original footage."}, "href": "macao-tourism.html", "front": [{"src": "assets/macao-tourism/sunset-source-3.webp", "alt": "黄昏时分的澳门海滨与城市天际线"}], "back": [{"src": "assets/macao-tourism/gp71-source-1.webp", "alt": "澳门格兰披治大赛车赛道实拍截帧"}]}, {"ordinal": 2, "category": "social", "title": {"zh": "MITCO · 意乡人", "zhHant": "MITCO · 意鄉人", "en": "MITCO"}, "label": {"zh": "跨境社媒月度合作", "zhHant": "跨境社媒月度合作", "en": "Cross-border social retainer"}, "description": {"zh": "跨境社媒月度合作。围绕意大利房产、教育及生活方式，提供双语内容策划、拍摄指引、剪辑调色、图文制作与多平台发布安排。", "zhHant": "跨境社媒月度合作。圍繞意大利物業、教育及生活方式，提供雙語內容策劃、拍攝指引、剪接調色、圖文製作及多平台發佈安排。", "en": "An ongoing cross-border retainer covering property, education and lifestyle, with bilingual planning, filming guidance, post-production, graphics and multi-platform publishing."}, "href": "mitco.html", "front": [{"src": "assets/social/mitco-italy-aerial-cover.webp", "alt": "意大利阿布鲁佐山村航拍"}], "back": [{"src": "assets/social/mitco-italy-village-cover.webp", "alt": "阿布鲁佐山村与教堂航拍"}]}, {"ordinal": 3, "category": "social films", "title": {"zh": "IFBRAND", "zhHant": "IFBRAND", "en": "IFBRAND"}, "label": {"zh": "9 条广东工厂探访片", "zhHant": "9 條廣東工廠探訪片", "en": "9 factory documentary films"}, "description": {"zh": "走进珠三角生产现场，记录 9 家工厂的产品制造流程、装配细节与供应链运作。", "zhHant": "走進珠三角生產現場，記錄 9 家工廠的產品製造流程、裝配細節與供應鏈運作。", "en": "Nine factory documentary films across the Pearl River Delta showing how products are manufactured, assembled and tested."}, "href": "ifbrand.html", "front": [{"src": "assets/social/ifbrand-landscape-front.webp", "alt": "IFBRAND 工厂探访生产现场"}], "back": [{"src": "assets/social/ifbrand-landscape-back.webp", "alt": "IFBRAND 工厂装配与测试画面"}]}, {"ordinal": 4, "category": "films", "title": {"zh": "神牛", "zhHant": "神牛", "en": "Godox"}, "label": {"zh": "产品宣传片", "zhHant": "產品宣傳片", "en": "Product films"}, "description": {"zh": "为神牛制作三条产品影片，展示 P8 像素光效、可调柔光屏及 GF18M 电动菲涅尔透镜的功能与应用。", "zhHant": "為神牛製作三條產品影片，展示 P8 像素光效、可調柔光屏及 GF18M 電動菲涅爾透鏡的功能與應用。", "en": "Three product films for Godox, demonstrating P8 pixel effects, the adjustable diffusion panel and the GF18M motorised Fresnel lens."}, "href": "films.html#godox", "front": [{"src": "assets/library/godox-fresnel.webp", "alt": "神牛 GF18M 电动菲涅尔影视灯"}], "back": [{"src": "assets/library/godox-gf18m-excerpt-poster.webp", "alt": "神牛产品演示画面"}]}, {"ordinal": 5, "category": "films", "title": {"zh": "澳门皇冠假日酒店", "zhHant": "澳門皇冠假日酒店", "en": "Crowne Plaza Macau"}, "label": {"zh": "主厨形象片", "zhHant": "主廚形象片", "en": "Chef portrait film"}, "description": {"zh": "镜头从街市选材跟到后厨，呈现皇厨中餐厅主厨和团队的日常。", "zhHant": "鏡頭從街市選材跟到後廚，呈現皇廚中餐廳主廚和團隊的日常。", "en": "From the market to the kitchen, this film follows the chef and team at Imperial Kitchen."}, "href": "films.html#crowne-plaza", "front": [{"src": "assets/library/crowne-chef-centred-cover.webp", "alt": "主厨站在画面中央，抱臂看向镜头"}], "back": [{"src": "assets/portfolio/chef-6.webp", "alt": "皇厨中餐厅后厨烹饪纪实"}]}, {"ordinal": 6, "category": "films", "title": {"zh": "康达石材", "zhHant": "康達石材", "en": "Kangda Stone"}, "label": {"zh": "企业宣传片", "zhHant": "企業宣傳片", "en": "Company film"}, "description": {"zh": "通过 Higgs Design 合作，为康达石材记录生产现场与加工流程。", "zhHant": "通過 Higgs Design 合作，為康達石材記錄生產現場與加工流程。", "en": "A film for Kangda Stone, produced through Higgs Design, following the production floor and stone processing."}, "href": "films.html#hotex", "front": [{"src": "assets/library/hotex-stone-excerpt-poster.webp", "alt": "康达石材加工产线画面"}], "back": [{"src": "assets/library/hotex-film.webp", "alt": "康达石材企业宣传片分镜"}]}, {"ordinal": 7, "category": "social", "title": {"zh": "澳门国际创作者", "zhHant": "澳門國際創作者", "en": "International creators in Macao"}, "label": {"zh": "创作者合作", "zhHant": "創作者合作", "en": "Creator collaborations"}, "description": {"zh": "在澳门为国际创作者拍摄酒店、城市体验与活动内容。", "zhHant": "在澳門為國際創作者拍攝酒店、城市體驗與活動內容。", "en": "Photography and social content for international creators covering Macao hotels, city experiences and events."}, "href": "social.html#creators", "front": [{"src": "assets/creators/handa-skycab-post.webp", "alt": "国际创作者永利皇宫缆车拍摄"}], "back": [{"src": "assets/creators/lex-published-1.webp", "alt": "国际创作者澳门上葡京花园人像"}]}]</script>
-  <script src="language.js?v=cinema-1205"></script>
+  <script src="language.js?v=services-1217"></script>
   <script src="inquiry-source.js?v=1"></script>
-  <script src="app.js?v=inquiry-1"></script>
-  <script src="cinema-home.js?v=night-1205b"></script>
+  <script src="app.js?v=services-1217"></script>
+  <script src="cinema-home.js?v=services-1217"></script>
 </body>
 </html>

@@ -57,6 +57,14 @@ function applyLanguage() {
       element.setAttribute(attribute, translation);
     });
   }
+  const hotelPage = {zh: 'hotel-photography.html', zhHant: 'hotel-photography-zh-hant.html', en: 'hotel-photography-en.html'}[language];
+  document.querySelectorAll('.service-item-links a[href^="hotel-photography"], .service-detail a[href^="hotel-photography"]').forEach(link => {
+    link.href = hotelPage;
+  });
+  const filmingPage = {zh: 'china-filming-zh.html', zhHant: 'china-filming-zh-hant.html', en: 'china-filming.html'}[language];
+  document.querySelectorAll('.service-item-links a[href^="china-filming"], .service-detail a[href^="china-filming"]').forEach(link => {
+    link.href = filmingPage;
+  });
   languageButtons.forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.lang === language));
   });

@@ -511,10 +511,10 @@ section[id] { scroll-margin-top: 84px; }
 }
 .service-item {
   display: grid;
-  grid-template-columns: 56px minmax(180px, .85fr) minmax(0, 1.55fr) auto;
+  grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.55fr) auto;
   gap: 16px 36px;
   align-items: center;
-  padding: clamp(24px, 3.2vw, 38px) 18px;
+  padding: clamp(18px, 1.65vw, 26px) 18px;
   border-top: 1px solid rgba(245, 244, 239, 0.22);
   transition: background .35s var(--curve), border-color .35s var(--curve);
   cursor: pointer;
@@ -537,7 +537,8 @@ section[id] { scroll-margin-top: 84px; }
 .service-item.is-active .service-num { color: var(--ivory); }
 .service-title-wrap h3 {
   font-family: var(--studio-display);
-  font-size: clamp(30px, 3.4vw, 48px);
+  text-wrap: balance;
+  font-size: clamp(24px, 2.15vw, 35px);
   font-weight: 300;
   line-height: 1.18;
   transition: transform .3s var(--curve);
@@ -1813,7 +1814,7 @@ section[id] { scroll-margin-top: 84px; }
     justify-content: center;
   }
 
-  /* Section 2: Services 3-Tab Segmented Switcher */
+  /* Section 2: Service switcher */
   .services-stage {
     min-height: auto;
     padding: 56px var(--gutter) 44px;

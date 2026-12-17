@@ -3,15 +3,13 @@ if (location.hash === '#ifbrand') location.replace('social.html#ifbrand');
 const form = document.querySelector('#brief');
 const formStatus = document.querySelector('#formStatus');
 const serviceSelect = form ? form.querySelector('select[name="service"]') : null;
-const serviceIndexMap = { photography: 0, films: 1, social: 2, licensing: 3 };
 
 function syncRequestedService() {
   if (!serviceSelect) return;
   try {
     const key = (new URLSearchParams(location.search).get('service') || '').trim().toLowerCase();
-    if (Object.prototype.hasOwnProperty.call(serviceIndexMap, key)) {
-      serviceSelect.selectedIndex = serviceIndexMap[key];
-    }
+    const choice = Array.from(serviceSelect.options).find(option => option.dataset.service === key);
+    if (choice) serviceSelect.selectedIndex = choice.index;
   } catch {}
 }
 syncRequestedService();
