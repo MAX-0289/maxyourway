@@ -1,6 +1,7 @@
 (() => {
   const storageKey = 'maxyourway-inquiry-source';
   const paths = new Set([
+    '/ifbrand.html','/ifbrand-zh-hant.html','/ifbrand-en.html',
     '/', '/index.html', '/services.html', '/event-photography.html',
     '/china-filming.html', '/china-filming-zh.html', '/china-filming-zh-hant.html',
     '/hotel-photography-en.html', '/hotel-photography-zh-hant.html',
@@ -16,6 +17,7 @@
     'Perplexity': ['perplexity.ai'],
     'Kimi': ['kimi.com', 'kimi.moonshot.cn'],
     'DeepSeek': ['chat.deepseek.com'],
+    '腾讯元宝': ['yuanbao.tencent.com'],
     '豆包': ['doubao.com'],
     '小紅書': ['xiaohongshu.com', 'xhslink.com', 'xhslink.cn'],
     'Instagram': ['instagram.com'],

@@ -454,7 +454,10 @@
     document.querySelector('#case-name').textContent = pick(project.title);
     document.querySelector('#case-label').textContent = pick(project.label);
     document.querySelector('#case-description').textContent = pick(project.description);
-    document.querySelector('.case-link').href = project.href;
+    const factoryPage = pick({zh:'ifbrand.html', zhHant:'ifbrand-zh-hant.html', en:'ifbrand-en.html'});
+    const factoryAnchor = document.querySelector('a.case-open[href^="ifbrand"]');
+    if (factoryAnchor) factoryAnchor.href = factoryPage;
+    document.querySelector('.case-link').href = project.href === 'ifbrand.html' ? factoryPage : project.href;
     if (caseCounter) {
       caseCounter.textContent = `${String(selected + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`;
     }
