@@ -1,6 +1,25 @@
 (() => {
   const storageKey = 'maxyourway-inquiry-source';
   const paths = new Set([
+    '/ifbrand-mfi.html',
+    '/ifbrand-woodwork.html',
+    '/ifbrand-wood-selection.html',
+    '/ifbrand-assembly.html',
+    '/ifbrand-leather.html',
+    '/ifbrand-canton-fair.html',
+    '/ifbrand-mfi-zh-hant.html',
+    '/ifbrand-woodwork-zh-hant.html',
+    '/ifbrand-wood-selection-zh-hant.html',
+    '/ifbrand-assembly-zh-hant.html',
+    '/ifbrand-leather-zh-hant.html',
+    '/ifbrand-canton-fair-zh-hant.html',
+    '/ifbrand-mfi-en.html',
+    '/ifbrand-woodwork-en.html',
+    '/ifbrand-wood-selection-en.html',
+    '/ifbrand-assembly-en.html',
+    '/ifbrand-leather-en.html',
+    '/ifbrand-canton-fair-en.html',
+
     '/ifbrand.html','/ifbrand-zh-hant.html','/ifbrand-en.html',
     '/', '/index.html', '/services.html', '/event-photography.html',
     '/china-filming.html', '/china-filming-zh.html', '/china-filming-zh-hant.html',
@@ -20,6 +39,7 @@
     '腾讯元宝': ['yuanbao.tencent.com'],
     '豆包': ['doubao.com'],
     '小紅書': ['xiaohongshu.com', 'xhslink.com', 'xhslink.cn'],
+    'Behance': ['behance.net'],
     'Instagram': ['instagram.com'],
     'Facebook': ['facebook.com'],
     'TikTok': ['tiktok.com'],

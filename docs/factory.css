@@ -1,0 +1,44 @@
+/* Factory film viewing pages and commissioning notes */
+.film-study,.film-guide{color:#202420;font-family:var(--studio-body,inherit);line-height:1.65}
+.film-study{padding-block:clamp(24px,3.5vw,62px) 60px}
+.film-study a,.film-guide a{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.film-study .roll{font-size:14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #c1c5be;padding:0 0 15px}
+.film-study .roll span{font-size:12px;letter-spacing:.1em}
+.film-study .pair{display:grid;grid-template-columns:minmax(245px,min(38vw,43vh,445px)) minmax(0,1fr);gap:clamp(40px,6vw,108px);align-items:center;margin:clamp(24px,3vw,45px) auto 0;max-width:1140px}
+.film-study figure{margin:0}
+.film-study video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#141914;object-fit:contain;border-radius:3px}
+.film-study figcaption{display:flex;justify-content:space-between;gap:1em;font-size:13px;padding:10px 0}
+.film-study h1,.film-guide h2,.film-study h2{font-family:var(--studio-display,inherit);text-wrap:balance;margin:0;font-weight:500;line-height:1.18;letter-spacing:-.025em;overflow-wrap:break-word}
+.film-study h1{font-size:clamp(32px,3.85vw,61px);max-width:18em}
+.film-study h2,.film-guide h2{font-size:clamp(23px,2.2vw,37px)}
+.film-study p,.film-guide p{font-size:clamp(16px,1.22vw,19px);line-height:1.75;margin:1em 0;max-width:61ch}
+.film-study .credit{font-size:14px;line-height:1.65;color:#444d45;margin:12px 0 18px}
+.film-study .markers{border-top:1px solid #b9bfb8;display:grid;margin:24px 0 22px}
+.film-study .markers a{font-size:16px;text-decoration:none;min-height:46px;display:grid;grid-template-columns:4.25em 1fr auto;gap:6px;align-items:center;border-bottom:1px solid #c8ccc6;padding:8px 2px;color:inherit}
+.film-study .markers time{font-variant-numeric:tabular-nums;color:#495948}
+.film-study .markers a::after{content:"▶";font-size:10px;padding-right:6px}
+.film-study .markers a:hover,.film-study .markers a[aria-current=true]{background:#e2e7de}
+.film-study .actions,.film-guide .actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px 26px;font-size:15px}
+.film-study .contact-film,.film-guide .contact-film{background:#202420;color:#fff;padding:12px 21px;border-radius:32px;text-decoration:none;line-height:1.45}
+.film-study .further{max-width:1140px;margin:45px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:4vw;border-block:1px solid #c1c5be;padding:34px 0}
+.film-study .source-title{font-size:15px;overflow-wrap:anywhere}
+.film-study a:focus-visible,.film-guide a:focus-visible,.film-guide summary:focus-visible{outline:2px solid #526d3f;outline-offset:4px}
+.film-guide{border-top:1px solid #b9bfb8;padding-block:clamp(32px,5vw,76px);display:grid;gap:5vw;grid-template-columns:1fr 1.6fr}
+.film-guide details{border-bottom:1px solid #bec3bb}
+.film-guide summary{cursor:pointer;padding:16px 0;font-size:clamp(16px,1.32vw,20px);line-height:1.5}
+.film-guide summary::marker{color:#596653}
+.film-guide details p{margin:0 0 19px}
+.film-guide .actions{margin-top:24px}
+@media(max-width:760px){
+.film-study .pair,.film-study .further,.film-guide{grid-template-columns:1fr;gap:26px}
+.film-study figure{width:min(100%,34vh,305px);margin:auto}
+.film-study .roll{font-size:12px}
+.film-study .roll span{font-size:10px;letter-spacing:.035em}
+.film-study h1{font-size:clamp(29px,8vw,40px)}
+.film-study .credit{font-size:13px}
+.film-study .markers a{font-size:15px}
+.film-study .further{margin-top:32px}
+}
+.film-study .pair>* , .film-study .further>* , .film-guide>*{min-width:0}
+.film-study .pair video{max-width:100%}
+@media(max-width:760px){.film-study .pair,.film-study .further,.film-guide{grid-template-columns:minmax(0,1fr)}.film-study figure{max-width:100%}}
